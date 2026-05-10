@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shanzhu.book.mapper.RiskRecordMapper">
+
+  <resultMap id="BaseResultMap" type="com.shanzhu.book.model.RiskRecord">
+    <id column="record_id" jdbcType="BIGINT" property="recordId" />
+    <result column="order_id" jdbcType="BIGINT" property="orderId" />
+    <result column="scene_type" jdbcType="VARCHAR" property="sceneType" />
+    <result column="risk_score" jdbcType="INTEGER" property="riskScore" />
+    <result column="risk_level" jdbcType="VARCHAR" property="riskLevel" />
+    <result column="risk_detail" jdbcType="VARCHAR" property="riskDetail" />
+    <result column="review_status" jdbcType="VARCHAR" property="reviewStatus" />
+    <result column="reviewer_id" jdbcType="BIGINT" property="reviewerId" />
+    <result column="review_opinion" jdbcType="LONGVARCHAR" property="reviewOpinion" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    record_id, order_id, scene_type, risk_score, risk_level, risk_detail, review_status, reviewer_id, review_opinion, create_time, update_time
+  </sql>
+
+  <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from risk_record
+    where record_id = #{recordId,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByOrderId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from risk_record
+    where order_id = #{orderId,jdbcType=BIGINT}
+    order by create_time desc
+  </select>
+
+  <select id="selectByPage" parameterType="map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from risk_record
+    <where>
+      <if test="orderId != null">
+        and order_id = #{orderId}
+      </if>
+      <if test="sceneType != null and sceneType != ''">
+        and scene_type = #{sceneType}
+      </if>
+      <if test="riskLevel != null and riskLevel != ''">
+        and risk_level = #{riskLevel}
+      </if>
+      <if test="reviewStatus != null and reviewStatus != ''">
+        and review_status = #{reviewStatus}
+      </if>
+      <if test="startTime != null">
+        and create_time >= #{startTime}
+      </if>
+      <if test="endTime != null">
+        and create_time &lt;= #{endTime}
+      </if>
+    </where>
+    order by create_time desc
+    limit #{begin}, #{size}
+  </select>
+
+  <select id="selectCount" parameterType="map" resultType="int">
+    select count(*) from risk_record
+    <where>
+      <if test="orderId != null">
+        and order_id = #{orderId}
+      </if>
+      <if test="sceneType != null and sceneType != ''">
+        and scene_type = #{sceneType}
+      </if>
+      <if test="riskLevel != null and riskLevel != ''">
+        and risk_level = #{riskLevel}
+      </if>
+      <if test="reviewStatus != null and reviewStatus != ''">
+        and review_status = #{reviewStatus}
+      </if>
+      <if test="startTime != null">
+        and create_time >= #{startTime}
+      </if>
+      <if test="endTime != null">
+        and create_time &lt;= #{endTime}
+      </if>
+    </where>
+  </select>
+
+  <insert id="insert" parameterType="com.shanzhu.book.model.RiskRecord">
+    insert into risk_record (order_id, scene_type, risk_score, risk_level, risk_detail, review_status, reviewer_id, review_opinion, create_time, update_time)
+    values (#{orderId,jdbcType=BIGINT}, #{sceneType,jdbcType=VARCHAR}, #{riskScore,jdbcType=INTEGER}, #{riskLevel,jdbcType=VARCHAR}, #{riskDetail,jdbcType=VARCHAR}, #{reviewStatus,jdbcType=VARCHAR}, #{reviewerId,jdbcType=BIGINT}, #{reviewOpinion,jdbcType=LONGVARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.shanzhu.book.model.RiskRecord">
+    insert into risk_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="orderId != null">order_id,</if>
+      <if test="sceneType != null">scene_type,</if>
+      <if test="riskScore != null">risk_score,</if>
+      <if test="riskLevel != null">risk_level,</if>
+      <if test="riskDetail != null">risk_detail,</if>
+      <if test="reviewStatus != null">review_status,</if>
+      <if test="reviewerId != null">reviewer_id,</if>
+      <if test="reviewOpinion != null">review_opinion,</if>
+      <if test="createTime != null">create_time,</if>
+      <if test="updateTime != null">update_time,</if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="orderId != null">#{orderId,jdbcType=BIGINT},</if>
+      <if test="sceneType != null">#{sceneType,jdbcType=VARCHAR},</if>
+      <if test="riskScore != null">#{riskScore,jdbcType=INTEGER},</if>
+      <if test="riskLevel != null">#{riskLevel,jdbcType=VARCHAR},</if>
+      <if test="riskDetail != null">#{riskDetail,jdbcType=VARCHAR},</if>
+      <if test="reviewStatus != null">#{reviewStatus,jdbcType=VARCHAR},</if>
+      <if test="reviewerId != null">#{reviewerId,jdbcType=BIGINT},</if>
+      <if test="reviewOpinion != null">#{reviewOpinion,jdbcType=LONGVARCHAR},</if>
+      <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+      <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+    </trim>
+  </insert>
+
+  <update id="updateById" parameterType="com.shanzhu.book.model.RiskRecord">
+    update risk_record
+    set order_id = #{orderId,jdbcType=BIGINT}, scene_type = #{sceneType,jdbcType=VARCHAR}, risk_score = #{riskScore,jdbcType=INTEGER}, risk_level = #{riskLevel,jdbcType=VARCHAR}, risk_detail = #{riskDetail,jdbcType=VARCHAR}, review_status = #{reviewStatus,jdbcType=VARCHAR}, reviewer_id = #{reviewerId,jdbcType=BIGINT}, review_opinion = #{reviewOpinion,jdbcType=LONGVARCHAR}, create_time = #{createTime,jdbcType=TIMESTAMP}, update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where record_id = #{recordId,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByIdSelective" parameterType="com.shanzhu.book.model.RiskRecord">
+    update risk_record
+    <set>
+      <if test="orderId != null">order_id = #{orderId,jdbcType=BIGINT},</if>
+      <if test="sceneType != null">scene_type = #{sceneType,jdbcType=VARCHAR},</if>
+      <if test="riskScore != null">risk_score = #{riskScore,jdbcType=INTEGER},</if>
+      <if test="riskLevel != null">risk_level = #{riskLevel,jdbcType=VARCHAR},</if>
+      <if test="riskDetail != null">risk_detail = #{riskDetail,jdbcType=VARCHAR},</if>
+      <if test="reviewStatus != null">review_status = #{reviewStatus,jdbcType=VARCHAR},</if>
+      <if test="reviewerId != null">reviewer_id = #{reviewerId,jdbcType=BIGINT},</if>
+      <if test="reviewOpinion != null">review_opinion = #{reviewOpinion,jdbcType=LONGVARCHAR},</if>
+      <if test="createTime != null">create_time = #{createTime,jdbcType=TIMESTAMP},</if>
+      <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+    </set>
+    where record_id = #{recordId,jdbcType=BIGINT}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Long">
+    delete from risk_record where record_id = #{recordId,jdbcType=BIGINT}
+  </delete>
+
+</mapper>

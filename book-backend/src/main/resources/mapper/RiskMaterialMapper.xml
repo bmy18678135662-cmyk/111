@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shanzhu.book.mapper.RiskMaterialMapper">
+
+  <resultMap id="BaseResultMap" type="com.shanzhu.book.model.RiskMaterial">
+    <id column="file_id" jdbcType="BIGINT" property="fileId" />
+    <result column="order_id" jdbcType="BIGINT" property="orderId" />
+    <result column="file_type" jdbcType="VARCHAR" property="fileType" />
+    <result column="file_name" jdbcType="VARCHAR" property="fileName" />
+    <result column="file_path" jdbcType="VARCHAR" property="filePath" />
+    <result column="file_size" jdbcType="BIGINT" property="fileSize" />
+    <result column="upload_time" jdbcType="TIMESTAMP" property="uploadTime" />
+    <result column="upload_user_id" jdbcType="BIGINT" property="uploadUserId" />
+  </resultMap>
+
+  <sql id="Base_Column_List">file_id, order_id, file_type, file_name, file_path, file_size, upload_time, upload_user_id</sql>
+
+  <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/> FROM risk_material WHERE file_id = #{fileId}
+  </select>
+
+  <select id="selectByOrderId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/> FROM risk_material WHERE order_id = #{orderId} ORDER BY upload_time DESC
+  </select>
+
+  <insert id="insert" parameterType="com.shanzhu.book.model.RiskMaterial">
+    INSERT INTO risk_material(order_id,file_type,file_name,file_path,file_size,upload_time,upload_user_id)
+    VALUES(#{orderId},#{fileType},#{fileName},#{filePath},#{fileSize},#{uploadTime},#{uploadUserId})
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.shanzhu.book.model.RiskMaterial">
+    INSERT INTO risk_material
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="orderId != null">order_id,</if>
+      <if test="fileType != null">file_type,</if>
+      <if test="fileName != null">file_name,</if>
+      <if test="filePath != null">file_path,</if>
+      <if test="fileSize != null">file_size,</if>
+      <if test="uploadTime != null">upload_time,</if>
+      <if test="uploadUserId != null">upload_user_id,</if>
+    </trim>
+    <trim prefix="VALUES(" suffix=")" suffixOverrides=",">
+      <if test="orderId != null">#{orderId},</if>
+      <if test="fileType != null">#{fileType},</if>
+      <if test="fileName != null">#{fileName},</if>
+      <if test="filePath != null">#{filePath},</if>
+      <if test="fileSize != null">#{fileSize},</if>
+      <if test="uploadTime != null">#{uploadTime},</if>
+      <if test="uploadUserId != null">#{uploadUserId},</if>
+    </trim>
+  </insert>
+
+  <update id="updateById" parameterType="com.shanzhu.book.model.RiskMaterial">
+    UPDATE risk_material SET order_id=#{orderId},file_type=#{fileType},file_name=#{fileName},file_path=#{filePath},file_size=#{fileSize},upload_time=#{uploadTime},upload_user_id=#{uploadUserId} WHERE file_id=#{fileId}
+  </update>
+
+  <update id="updateByIdSelective" parameterType="com.shanzhu.book.model.RiskMaterial">
+    UPDATE risk_material
+    <set>
+      <if test="orderId != null">order_id=#{orderId},</if>
+      <if test="fileType != null">file_type=#{fileType},</if>
+      <if test="fileName != null">file_name=#{fileName},</if>
+      <if test="filePath != null">file_path=#{filePath},</if>
+      <if test="fileSize != null">file_size=#{fileSize},</if>
+      <if test="uploadTime != null">upload_time=#{uploadTime},</if>
+      <if test="uploadUserId != null">upload_user_id=#{uploadUserId},</if>
+    </set>
+    WHERE file_id=#{fileId}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Long">DELETE FROM risk_material WHERE file_id=#{fileId}</delete>
+
+  <delete id="deleteByOrderId" parameterType="java.lang.Long">DELETE FROM risk_material WHERE order_id=#{orderId}</delete>
+
+</mapper>

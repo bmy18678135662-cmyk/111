@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shanzhu.book.mapper.CreditOrderMapper">
+
+  <resultMap id="BaseResultMap" type="com.shanzhu.book.model.CreditOrder">
+    <id column="order_id" jdbcType="BIGINT" property="orderId" />
+    <result column="order_no" jdbcType="VARCHAR" property="orderNo" />
+    <result column="borrower_id" jdbcType="BIGINT" property="borrowerId" />
+    <result column="loan_amount" jdbcType="DECIMAL" property="loanAmount" />
+    <result column="loan_term" jdbcType="INTEGER" property="loanTerm" />
+    <result column="interest_rate" jdbcType="DECIMAL" property="interestRate" />
+    <result column="order_status" jdbcType="VARCHAR" property="orderStatus" />
+    <result column="risk_score" jdbcType="INTEGER" property="riskScore" />
+    <result column="risk_level" jdbcType="VARCHAR" property="riskLevel" />
+    <result column="stage" jdbcType="VARCHAR" property="stage" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="apply_time" jdbcType="TIMESTAMP" property="applyTime" />
+    <result column="approve_time" jdbcType="TIMESTAMP" property="approveTime" />
+    <result column="approve_user_id" jdbcType="BIGINT" property="approveUserId" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    order_id, order_no, borrower_id, loan_amount, loan_term, interest_rate, order_status, risk_score, risk_level, stage, user_id, apply_time, approve_time, approve_user_id, remark, create_time, update_time
+  </sql>
+
+  <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from credit_order
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByPage" parameterType="map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    from credit_order
+    <where>
+      <if test="orderNo != null and orderNo != ''">
+        and order_no like concat('%',#{orderNo},'%')
+      </if>
+      <if test="userId != null">
+        and user_id = #{userId}
+      </if>
+      <if test="orderStatus != null and orderStatus != ''">
+        and order_status = #{orderStatus}
+      </if>
+      <if test="borrowerId != null">
+        and borrower_id = #{borrowerId}
+      </if>
+      <if test="stage != null and stage != ''">
+        and stage = #{stage}
+      </if>
+      <if test="startTime != null and startTime != ''">
+        and apply_time >= #{startTime}
+      </if>
+      <if test="endTime != null and endTime != ''">
+        and apply_time &lt;= #{endTime}
+      </if>
+    </where>
+    order by apply_time desc
+    limit #{begin}, #{size}
+  </select>
+
+  <select id="selectCount" parameterType="map" resultType="int">
+    select count(*) from credit_order
+    <where>
+      <if test="orderNo != null and orderNo != ''">
+        and order_no like concat('%',#{orderNo},'%')
+      </if>
+      <if test="userId != null">
+        and user_id = #{userId}
+      </if>
+      <if test="orderStatus != null and orderStatus != ''">
+        and order_status = #{orderStatus}
+      </if>
+      <if test="borrowerId != null">
+        and borrower_id = #{borrowerId}
+      </if>
+      <if test="stage != null and stage != ''">
+        and stage = #{stage}
+      </if>
+      <if test="startTime != null and startTime != ''">
+        and apply_time >= #{startTime}
+      </if>
+      <if test="endTime != null and endTime != ''">
+        and apply_time &lt;= #{endTime}
+      </if>
+    </where>
+  </select>
+
+  <insert id="insert" parameterType="com.shanzhu.book.model.CreditOrder">
+    insert into credit_order (order_id, order_no, borrower_id, loan_amount, loan_term, interest_rate, order_status, risk_score, risk_level, stage, user_id, apply_time, approve_time, approve_user_id, remark, create_time, update_time)
+    values (#{orderId,jdbcType=BIGINT}, #{orderNo,jdbcType=VARCHAR}, #{borrowerId,jdbcType=BIGINT}, #{loanAmount,jdbcType=DECIMAL}, #{loanTerm,jdbcType=INTEGER}, #{interestRate,jdbcType=DECIMAL}, #{orderStatus,jdbcType=VARCHAR}, #{riskScore,jdbcType=INTEGER}, #{riskLevel,jdbcType=VARCHAR}, #{stage,jdbcType=VARCHAR}, #{userId,jdbcType=BIGINT}, #{applyTime,jdbcType=TIMESTAMP}, #{approveTime,jdbcType=TIMESTAMP}, #{approveUserId,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.shanzhu.book.model.CreditOrder">
+    insert into credit_order
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="orderId != null">order_id,</if>
+      <if test="orderNo != null">order_no,</if>
+      <if test="borrowerId != null">borrower_id,</if>
+      <if test="loanAmount != null">loan_amount,</if>
+      <if test="loanTerm != null">loan_term,</if>
+      <if test="interestRate != null">interest_rate,</if>
+      <if test="orderStatus != null">order_status,</if>
+      <if test="riskScore != null">risk_score,</if>
+      <if test="riskLevel != null">risk_level,</if>
+      <if test="stage != null">stage,</if>
+      <if test="userId != null">user_id,</if>
+      <if test="applyTime != null">apply_time,</if>
+      <if test="approveTime != null">approve_time,</if>
+      <if test="approveUserId != null">approve_user_id,</if>
+      <if test="remark != null">remark,</if>
+      <if test="createTime != null">create_time,</if>
+      <if test="updateTime != null">update_time,</if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="orderId != null">#{orderId,jdbcType=BIGINT},</if>
+      <if test="orderNo != null">#{orderNo,jdbcType=VARCHAR},</if>
+      <if test="borrowerId != null">#{borrowerId,jdbcType=BIGINT},</if>
+      <if test="loanAmount != null">#{loanAmount,jdbcType=DECIMAL},</if>
+      <if test="loanTerm != null">#{loanTerm,jdbcType=INTEGER},</if>
+      <if test="interestRate != null">#{interestRate,jdbcType=DECIMAL},</if>
+      <if test="orderStatus != null">#{orderStatus,jdbcType=VARCHAR},</if>
+      <if test="riskScore != null">#{riskScore,jdbcType=INTEGER},</if>
+      <if test="riskLevel != null">#{riskLevel,jdbcType=VARCHAR},</if>
+      <if test="stage != null">#{stage,jdbcType=VARCHAR},</if>
+      <if test="userId != null">#{userId,jdbcType=BIGINT},</if>
+      <if test="applyTime != null">#{applyTime,jdbcType=TIMESTAMP},</if>
+      <if test="approveTime != null">#{approveTime,jdbcType=TIMESTAMP},</if>
+      <if test="approveUserId != null">#{approveUserId,jdbcType=BIGINT},</if>
+      <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+      <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+      <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+    </trim>
+  </insert>
+
+  <update id="updateById" parameterType="com.shanzhu.book.model.CreditOrder">
+    update credit_order
+    set order_no = #{orderNo,jdbcType=VARCHAR}, borrower_id = #{borrowerId,jdbcType=BIGINT}, loan_amount = #{loanAmount,jdbcType=DECIMAL}, loan_term = #{loanTerm,jdbcType=INTEGER}, interest_rate = #{interestRate,jdbcType=DECIMAL}, order_status = #{orderStatus,jdbcType=VARCHAR}, risk_score = #{riskScore,jdbcType=INTEGER}, risk_level = #{riskLevel,jdbcType=VARCHAR}, stage = #{stage,jdbcType=VARCHAR}, user_id = #{userId,jdbcType=BIGINT}, apply_time = #{applyTime,jdbcType=TIMESTAMP}, approve_time = #{approveTime,jdbcType=TIMESTAMP}, approve_user_id = #{approveUserId,jdbcType=BIGINT}, remark = #{remark,jdbcType=VARCHAR}, create_time = #{createTime,jdbcType=TIMESTAMP}, update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByIdSelective" parameterType="com.shanzhu.book.model.CreditOrder">
+    update credit_order
+    <set>
+      <if test="orderNo != null">order_no = #{orderNo,jdbcType=VARCHAR},</if>
+      <if test="borrowerId != null">borrower_id = #{borrowerId,jdbcType=BIGINT},</if>
+      <if test="loanAmount != null">loan_amount = #{loanAmount,jdbcType=DECIMAL},</if>
+      <if test="loanTerm != null">loan_term = #{loanTerm,jdbcType=INTEGER},</if>
+      <if test="interestRate != null">interest_rate = #{interestRate,jdbcType=DECIMAL},</if>
+      <if test="orderStatus != null">order_status = #{orderStatus,jdbcType=VARCHAR},</if>
+      <if test="riskScore != null">risk_score = #{riskScore,jdbcType=INTEGER},</if>
+      <if test="riskLevel != null">risk_level = #{riskLevel,jdbcType=VARCHAR},</if>
+      <if test="stage != null">stage = #{stage,jdbcType=VARCHAR},</if>
+      <if test="userId != null">user_id = #{userId,jdbcType=BIGINT},</if>
+      <if test="applyTime != null">apply_time = #{applyTime,jdbcType=TIMESTAMP},</if>
+      <if test="approveTime != null">approve_time = #{approveTime,jdbcType=TIMESTAMP},</if>
+      <if test="approveUserId != null">approve_user_id = #{approveUserId,jdbcType=BIGINT},</if>
+      <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+      <if test="createTime != null">create_time = #{createTime,jdbcType=TIMESTAMP},</if>
+      <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+    </set>
+    where order_id = #{orderId,jdbcType=BIGINT}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Long">
+    delete from credit_order where order_id = #{orderId,jdbcType=BIGINT}
+  </delete>
+
+</mapper>

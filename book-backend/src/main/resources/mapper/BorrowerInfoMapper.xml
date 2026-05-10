@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shanzhu.book.mapper.BorrowerInfoMapper">
+
+  <resultMap id="BaseResultMap" type="com.shanzhu.book.model.BorrowerInfo">
+    <id column="borrower_id" jdbcType="BIGINT" property="borrowerId" />
+    <result column="name" jdbcType="VARCHAR" property="name" />
+    <result column="id_card" jdbcType="VARCHAR" property="idCard" />
+    <result column="phone" jdbcType="VARCHAR" property="phone" />
+    <result column="annual_income" jdbcType="DECIMAL" property="annualIncome" />
+    <result column="total_debt" jdbcType="DECIMAL" property="totalDebt" />
+    <result column="occupation" jdbcType="VARCHAR" property="occupation" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+  </resultMap>
+
+  <sql id="Base_Column_List">borrower_id, name, id_card, phone, annual_income, total_debt, occupation, create_time</sql>
+
+  <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/> FROM borrower_info WHERE borrower_id = #{borrowerId}
+  </select>
+
+  <select id="selectByIdCard" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/> FROM borrower_info WHERE id_card = #{idCard}
+  </select>
+
+  <insert id="insert" parameterType="com.shanzhu.book.model.BorrowerInfo">
+    INSERT INTO borrower_info(name,id_card,phone,annual_income,total_debt,occupation,create_time)
+    VALUES(#{name},#{idCard},#{phone},#{annualIncome},#{totalDebt},#{occupation},#{createTime})
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.shanzhu.book.model.BorrowerInfo">
+    INSERT INTO borrower_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="name != null">name,</if>
+      <if test="idCard != null">id_card,</if>
+      <if test="phone != null">phone,</if>
+      <if test="annualIncome != null">annual_income,</if>
+      <if test="totalDebt != null">total_debt,</if>
+      <if test="occupation != null">occupation,</if>
+      <if test="createTime != null">create_time,</if>
+    </trim>
+    <trim prefix="VALUES(" suffix=")" suffixOverrides=",">
+      <if test="name != null">#{name},</if>
+      <if test="idCard != null">#{idCard},</if>
+      <if test="phone != null">#{phone},</if>
+      <if test="annualIncome != null">#{annualIncome},</if>
+      <if test="totalDebt != null">#{totalDebt},</if>
+      <if test="occupation != null">#{occupation},</if>
+      <if test="createTime != null">#{createTime},</if>
+    </trim>
+  </insert>
+
+  <update id="updateById" parameterType="com.shanzhu.book.model.BorrowerInfo">
+    UPDATE borrower_info SET name=#{name},id_card=#{idCard},phone=#{phone},annual_income=#{annualIncome},total_debt=#{totalDebt},occupation=#{occupation},create_time=#{createTime} WHERE borrower_id=#{borrowerId}
+  </update>
+
+  <update id="updateByIdSelective" parameterType="com.shanzhu.book.model.BorrowerInfo">
+    UPDATE borrower_info
+    <set>
+      <if test="name != null">name=#{name},</if>
+      <if test="idCard != null">id_card=#{idCard},</if>
+      <if test="phone != null">phone=#{phone},</if>
+      <if test="annualIncome != null">annual_income=#{annualIncome},</if>
+      <if test="totalDebt != null">total_debt=#{totalDebt},</if>
+      <if test="occupation != null">occupation=#{occupation},</if>
+      <if test="createTime != null">create_time=#{createTime},</if>
+    </set>
+    WHERE borrower_id=#{borrowerId}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Long">DELETE FROM borrower_info WHERE borrower_id=#{borrowerId}</delete>
+
+  <select id="selectByPage" parameterType="java.util.Map" resultMap="BaseResultMap">
+    SELECT <include refid="Base_Column_List"/> FROM borrower_info
+    <where>
+      <if test="name != null and name != ''">AND name LIKE CONCAT('%',#{name},'%')</if>
+      <if test="phone != null and phone != ''">AND phone LIKE CONCAT('%',#{phone},'%')</if>
+    </where>
+    ORDER BY create_time DESC LIMIT #{start},#{limit}
+  </select>
+
+  <select id="selectCount" parameterType="java.util.Map" resultType="java.lang.Integer">
+    SELECT COUNT(*) FROM borrower_info
+    <where>
+      <if test="name != null and name != ''">AND name LIKE CONCAT('%',#{name},'%')</if>
+      <if test="phone != null and phone != ''">AND phone LIKE CONCAT('%',#{phone},'%')</if>
+    </where>
+  </select>
+
+</mapper>
