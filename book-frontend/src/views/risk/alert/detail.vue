@@ -43,8 +43,8 @@
       </el-row>
     </el-card>
     <div class="btn-container">
-      <el-button @click="goBack">返回</el-button>
-      <el-button v-if="alertInfo.alertStatus === 'triggered'" type="primary" @click="handleAlert">处置</el-button>
+      <el-button size="small" @click="goBack">返回</el-button>
+      <el-button size="small" v-if="alertInfo.alertStatus === 'triggered'" type="primary" @click="handleAlert">处置</el-button>
     </div>
   </div>
 </template>

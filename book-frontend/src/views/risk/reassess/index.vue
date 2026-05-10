@@ -13,7 +13,7 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="submitReassess">发起二次评估</el-button>
+          <el-button size="small" type="primary" @click="submitReassess">发起二次评估</el-button>
         </el-form-item>
       </el-form>
     </el-card>

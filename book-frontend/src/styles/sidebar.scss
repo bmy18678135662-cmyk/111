@@ -118,6 +118,25 @@
       &:hover {
         background-color: $menuHover !important;
       }
+
+      .menu-icon-wrapper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        margin-right: 12px;
+        background: rgba(24, 144, 255, 0.1);
+        border-radius: 6px;
+        vertical-align: middle;
+      }
+
+      .menu-icon {
+        color: inherit;
+        font-size: 18px;
+        text-align: center;
+        vertical-align: middle;
+      }
     }
   }
 

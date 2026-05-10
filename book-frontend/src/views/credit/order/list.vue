@@ -14,12 +14,12 @@
       </el-select>
       <el-date-picker v-model="searchForm.startTime" type="date" placeholder="开始时间" class="search-item" />
       <el-date-picker v-model="searchForm.endTime" type="date" placeholder="结束时间" class="search-item" />
-      <el-button type="primary" @click="handleSearch">搜索</el-button>
-      <el-button @click="resetSearch">重置</el-button>
+      <el-button size="small" type="primary" @click="handleSearch">搜索</el-button>
+      <el-button size="small" @click="resetSearch">重置</el-button>
     </div>
 
     <div class="btn-container">
-      <el-button type="primary" icon="el-icon-plus" @click="handleCreate">新增订单</el-button>
+      <el-button size="small" type="primary" icon="el-icon-plus" @click="handleCreate">新增订单</el-button>
     </div>
 
     <el-table :data="tableData" border v-loading="loading" @row-click="handleRowClick">
@@ -74,7 +74,7 @@
         <el-form-item label="申请时间">{{ formatDate(orderDetail.applyTime) }}</el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="dialogVisible = false">关闭</el-button>
+        <el-button size="small" @click="dialogVisible = false">关闭</el-button>
       </div>
     </el-dialog>
 
@@ -85,8 +85,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="writeoffVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitWriteoff">确认提交</el-button>
+        <el-button size="small" @click="writeoffVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="submitWriteoff">确认提交</el-button>
       </div>
     </el-dialog>
   </div>

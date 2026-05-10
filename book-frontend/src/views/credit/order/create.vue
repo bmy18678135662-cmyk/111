@@ -62,8 +62,8 @@
       </el-tabs>
 
       <div class="btn-container">
-        <el-button @click="goBack">取消</el-button>
-        <el-button type="primary" @click="handleSubmit">提交</el-button>
+        <el-button size="small" @click="goBack">取消</el-button>
+        <el-button size="small" type="primary" @click="handleSubmit">提交</el-button>
       </div>
     </el-form>
   </div>

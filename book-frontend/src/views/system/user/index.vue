@@ -17,14 +17,14 @@
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="search">查询</el-button>
-            <el-button @click="reset">重置</el-button>
+            <el-button size="small" type="primary" @click="search">查询</el-button>
+            <el-button size="small" @click="reset">重置</el-button>
           </el-form-item>
         </el-form>
       </div>
       <div class="action-bar">
-        <el-button type="primary" @click="openAddModal">新增用户</el-button>
-        <el-button type="danger" @click="batchDelete" :disabled="selectedIds.length === 0">批量删除</el-button>
+        <el-button size="small" type="primary" @click="openAddModal">新增用户</el-button>
+        <el-button size="small" type="danger" @click="batchDelete" :disabled="selectedIds.length === 0">批量删除</el-button>
       </div>
     </el-card>
 
@@ -44,10 +44,10 @@
         <el-table-column prop="createTime" label="创建时间" width="180"></el-table-column>
         <el-table-column label="操作" width="200">
           <template slot-scope="scope">
-            <el-button type="text" @click="openEditModal(scope.row)">编辑</el-button>
-            <el-button type="text" @click="openAssignModal(scope.row)">分配角色</el-button>
-            <el-button type="text" @click="resetPassword(scope.row)">重置密码</el-button>
-            <el-button type="text" @click="deleteUser(scope.row.userId)">删除</el-button>
+            <el-button size="small" type="text" @click="openEditModal(scope.row)">编辑</el-button>
+            <el-button size="small" type="text" @click="openAssignModal(scope.row)">分配角色</el-button>
+            <el-button size="small" type="text" @click="resetPassword(scope.row)">重置密码</el-button>
+            <el-button size="small" type="text" @click="deleteUser(scope.row.userId)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -84,8 +84,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="addModalVisible = false">取消</el-button>
-        <el-button type="primary" @click="addUser">确定</el-button>
+        <el-button size="small" @click="addModalVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="addUser">确定</el-button>
       </div>
     </el-dialog>
 
@@ -108,8 +108,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="editModalVisible = false">取消</el-button>
-        <el-button type="primary" @click="updateUser">确定</el-button>
+        <el-button size="small" @click="editModalVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="updateUser">确定</el-button>
       </div>
     </el-dialog>
 
@@ -124,8 +124,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="assignModalVisible = false">取消</el-button>
-        <el-button type="primary" @click="assignRoles">确定</el-button>
+        <el-button size="small" @click="assignModalVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="assignRoles">确定</el-button>
       </div>
     </el-dialog>
   </div>

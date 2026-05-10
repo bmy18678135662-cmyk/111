@@ -17,9 +17,9 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="getList">搜索</el-button>
-          <el-button @click="resetQuery">重置</el-button>
-          <el-button type="warning" @click="exportExcel">导出Excel</el-button>
+          <el-button size="small" type="primary" @click="getList">搜索</el-button>
+          <el-button size="small" @click="resetQuery">重置</el-button>
+          <el-button size="small" type="warning" @click="exportExcel">导出Excel</el-button>
         </el-form-item>
       </el-form>
     </div>

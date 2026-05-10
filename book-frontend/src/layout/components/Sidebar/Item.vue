@@ -41,12 +41,11 @@ export default {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
   margin-right: 12px;
   background: rgba(24, 144, 255, 0.1);
   border-radius: 6px;
-  padding: 6px;
   transition: all 0.3s;
 }
 

@@ -93,9 +93,9 @@
       </div>
 
       <div class="btn-container">
-        <el-button @click="goBack">返回列表</el-button>
-        <el-button type="primary" @click="goUpdate">修改订单</el-button>
-        <el-button type="danger" @click="handleWriteoff" v-if="detail.orderStatus === '已放款'">核销申请</el-button>
+        <el-button size="small" @click="goBack">返回列表</el-button>
+        <el-button size="small" type="primary" @click="goUpdate">修改订单</el-button>
+        <el-button size="small" type="danger" @click="handleWriteoff" v-if="detail.orderStatus === '已放款'">核销申请</el-button>
       </div>
     </el-card>
 
@@ -106,8 +106,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="writeoffVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitWriteoff">确认提交</el-button>
+        <el-button size="small" @click="writeoffVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="submitWriteoff">确认提交</el-button>
       </div>
     </el-dialog>
   </div>

@@ -3,7 +3,7 @@
     <el-form :model="form" label-width="100px">
       <el-form-item label="关联订单">
         <el-input v-model="form.orderId" type="number" placeholder="请输入订单ID" />
-        <el-button type="text" @click="selectOrder">选择订单</el-button>
+        <el-button size="small" type="text" @click="selectOrder">选择订单</el-button>
       </el-form-item>
     </el-form>
 
@@ -53,7 +53,7 @@
         <el-table-column prop="applyTime" label="申请时间" :formatter="formatDate" />
       </el-table>
       <div slot="footer">
-        <el-button @click="orderDialogVisible = false">关闭</el-button>
+        <el-button size="small" @click="orderDialogVisible = false">关闭</el-button>
       </div>
     </el-dialog>
   </div>

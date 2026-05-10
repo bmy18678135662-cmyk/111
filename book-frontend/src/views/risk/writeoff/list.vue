@@ -11,8 +11,8 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="getList">搜索</el-button>
-          <el-button @click="resetQuery">重置</el-button>
+          <el-button size="small" type="primary" @click="getList">搜索</el-button>
+          <el-button size="small" @click="resetQuery">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -34,8 +34,8 @@
       <el-table-column label="申请时间" prop="applyTime" width="180" />
       <el-table-column label="操作" width="200">
         <template slot-scope="scope">
-          <el-button :disabled="scope.row.status !== '核销待审'" type="success" @click="approveWriteoff(scope.row)">审批通过</el-button>
-          <el-button :disabled="scope.row.status !== '核销待审'" type="danger" @click="rejectWriteoff(scope.row)">驳回</el-button>
+          <el-button size="small" :disabled="scope.row.status !== '核销待审'" type="success" @click="approveWriteoff(scope.row)">审批通过</el-button>
+          <el-button size="small" :disabled="scope.row.status !== '核销待审'" type="danger" @click="rejectWriteoff(scope.row)">驳回</el-button>
         </template>
       </el-table-column>
     </el-table>

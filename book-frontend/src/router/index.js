@@ -168,7 +168,7 @@ export const asyncRoutes = [
         component: () => import('@/views/risk/ledger/list'),
         meta: {
           title: '风控台账',
-          icon: 'el-icon-database',
+          icon: 'el-icon-s-data',
           roles: ['risk', 'admin'],
           noCache: true
         }
@@ -229,7 +229,7 @@ export const asyncRoutes = [
     alwaysShow: true,
     meta: {
       title: '信贷业务',
-      icon: 'el-icon-credit-card',
+      icon: 'el-icon-wallet',
       roles: ['credit', 'admin']
     },
     children: [
@@ -239,7 +239,7 @@ export const asyncRoutes = [
         component: () => import('@/views/credit/order/list'),
         meta: {
           title: '订单列表',
-          icon: 'el-icon-list',
+          icon: 'el-icon-menu',
           roles: ['credit', 'admin'],
           noCache: true
         }

@@ -17,8 +17,8 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="getList">搜索</el-button>
-          <el-button @click="resetQuery">重置</el-button>
+          <el-button size="small" type="primary" @click="getList">搜索</el-button>
+          <el-button size="small" @click="resetQuery">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -43,8 +43,8 @@
       <el-table-column label="触发时间" prop="triggerTime" width="180" />
       <el-table-column label="操作" width="200">
         <template slot-scope="scope">
-          <el-button type="text" @click="viewDetail(scope.row)">详情</el-button>
-          <el-button :disabled="scope.row.alertStatus !== 'triggered'" type="primary" @click="handleAlert(scope.row)">处置</el-button>
+          <el-button size="small" type="text" @click="viewDetail(scope.row)">详情</el-button>
+          <el-button size="small" :disabled="scope.row.alertStatus !== 'triggered'" type="primary" @click="handleAlert(scope.row)">处置</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -65,8 +65,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmHandle">确认处置</el-button>
+        <el-button size="small" @click="dialogVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="confirmHandle">确认处置</el-button>
       </div>
     </el-dialog>
   </div>

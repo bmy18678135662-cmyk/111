@@ -2,7 +2,7 @@
   <div class="menu-container">
     <el-card class="filter-card">
       <div class="action-bar">
-        <el-button type="primary" @click="openAddModal">新增菜单</el-button>
+        <el-button size="small" type="primary" @click="openAddModal">新增菜单</el-button>
       </div>
     </el-card>
 
@@ -16,9 +16,9 @@
         <span class="custom-tree-node" slot-scope="{ node, data }">
           <span>{{ node.label }}</span>
           <span class="tree-actions">
-            <el-button type="text" size="mini" @click="openEditModal(data)">编辑</el-button>
-            <el-button type="text" size="mini" @click="addChild(data)">添加子菜单</el-button>
-            <el-button type="text" size="mini" @click="deleteMenu(data)">删除</el-button>
+            <el-button type="text" size="small" @click="openEditModal(data)">编辑</el-button>
+            <el-button type="text" size="small" @click="addChild(data)">添加子菜单</el-button>
+            <el-button type="text" size="small" @click="deleteMenu(data)">删除</el-button>
           </span>
         </span>
       </el-tree>
@@ -62,8 +62,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="addModalVisible = false">取消</el-button>
-        <el-button type="primary" @click="addMenu">确定</el-button>
+        <el-button size="small" @click="addModalVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="addMenu">确定</el-button>
       </div>
     </el-dialog>
 
@@ -105,8 +105,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer">
-        <el-button @click="editModalVisible = false">取消</el-button>
-        <el-button type="primary" @click="updateMenu">确定</el-button>
+        <el-button size="small" @click="editModalVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="updateMenu">确定</el-button>
       </div>
     </el-dialog>
   </div>

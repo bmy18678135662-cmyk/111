@@ -47,9 +47,9 @@
       </el-form-item>
     </el-card>
     <div class="btn-container">
-      <el-button @click="goBack">返回</el-button>
-      <el-button v-if="recordInfo.reviewStatus === 'pending'" type="success" @click="reviewPass">通过</el-button>
-      <el-button v-if="recordInfo.reviewStatus === 'pending'" type="danger" @click="reviewReject">驳回</el-button>
+      <el-button size="small" @click="goBack">返回</el-button>
+      <el-button size="small" v-if="recordInfo.reviewStatus === 'pending'" type="success" @click="reviewPass">通过</el-button>
+      <el-button size="small" v-if="recordInfo.reviewStatus === 'pending'" type="danger" @click="reviewReject">驳回</el-button>
     </div>
   </div>
 </template>

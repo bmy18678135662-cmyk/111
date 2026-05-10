@@ -40,6 +40,7 @@
         </el-form-item>
         <el-form-item>
           <el-button 
+            size="small"
             type="primary" 
             @click="onSubmit" 
             icon="el-icon-check"
@@ -49,6 +50,7 @@
             确认
           </el-button>
           <el-button 
+            size="small"
             @click="resetForm" 
             icon="el-icon-refresh-right"
           >

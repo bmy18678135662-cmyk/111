@@ -5,8 +5,8 @@
                 <h1>欢迎使用信贷风控管理系统</h1>
                 <p>你好，{{ name }}，祝你有美好的一天！</p>
                 <div class="welcome-actions">
-                    <el-button type="primary" icon="el-icon-document" @click="navigateTo('/credit/order/list')">订单列表</el-button>
-                    <el-button type="success" icon="el-icon-s-check" @click="navigateTo('/risk/review/list')">风控审核</el-button>
+                    <el-button size="small" type="primary" icon="el-icon-document" @click="navigateTo('/credit/order/list')">订单列表</el-button>
+                    <el-button size="small" type="success" icon="el-icon-s-check" @click="navigateTo('/risk/review/list')">风控审核</el-button>
                 </div>
             </div>
             <div class="welcome-image">

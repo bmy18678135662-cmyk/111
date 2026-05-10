@@ -17,8 +17,8 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="getList">搜索</el-button>
-          <el-button @click="resetQuery">重置</el-button>
+          <el-button size="small" type="primary" @click="getList">搜索</el-button>
+          <el-button size="small" @click="resetQuery">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -45,9 +45,9 @@
       <el-table-column label="评估时间" prop="createTime" width="180" :formatter="formatDate" />
       <el-table-column label="操作" width="200">
         <template slot-scope="scope">
-          <el-button type="text" @click="viewDetail(scope.row)">详情</el-button>
-          <el-button :disabled="scope.row.reviewStatus !== 'pending'" type="success" @click="reviewPass(scope.row)">通过</el-button>
-          <el-button :disabled="scope.row.reviewStatus !== 'pending'" type="danger" @click="reviewReject(scope.row)">驳回</el-button>
+          <el-button size="small" type="text" @click="viewDetail(scope.row)">详情</el-button>
+          <el-button size="small" :disabled="scope.row.reviewStatus !== 'pending'" type="success" @click="reviewPass(scope.row)">通过</el-button>
+          <el-button size="small" :disabled="scope.row.reviewStatus !== 'pending'" type="danger" @click="reviewReject(scope.row)">驳回</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -61,8 +61,8 @@
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmReview">{{ dialogTitle }}</el-button>
+        <el-button size="small" @click="dialogVisible = false">取消</el-button>
+        <el-button size="small" type="primary" @click="confirmReview">{{ dialogTitle }}</el-button>
       </div>
     </el-dialog>
   </div>
