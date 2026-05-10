@@ -61,7 +61,7 @@ public class RiskController {
             if (record != null && record.getOrderId() != null) {
                 CreditOrder order = new CreditOrder();
                 order.setOrderId(record.getOrderId());
-                order.setStatus("已放款");
+                order.setOrderStatus("已放款");
                 creditOrderService.update(order);
             }
             return R.getResultMap(200, "审核通过");
@@ -86,7 +86,7 @@ public class RiskController {
             if (record != null && record.getOrderId() != null) {
                 CreditOrder order = new CreditOrder();
                 order.setOrderId(record.getOrderId());
-                order.setStatus("已驳回");
+                order.setOrderStatus("已驳回");
                 creditOrderService.update(order);
             }
             return R.getResultMap(200, "审核驳回");
@@ -178,7 +178,7 @@ public class RiskController {
 
         CreditOrder order = new CreditOrder();
         order.setOrderId(orderId);
-        order.setStatus("核销驳回");
+        order.setOrderStatus("核销驳回");
         int result = creditOrderService.update(order);
         if (result > 0) {
             return R.getResultMap(200, "核销驳回成功");

@@ -56,7 +56,7 @@ public class CreditOrderServiceImpl implements CreditOrderService {
         if (order == null) {
             return 0;
         }
-        order.setStatus("核销通过");
+        order.setOrderStatus("核销通过");
         order.setApproveUserId(approverId);
         order.setApproveTime(new Date());
         order.setUpdateTime(new Date());
