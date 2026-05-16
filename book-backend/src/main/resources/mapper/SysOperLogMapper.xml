@@ -33,10 +33,10 @@
             <if test="operType != null and operType != ''">
                 and oper_type = #{operType}
             </if>
-            <if test="startTime != null">
+            <if test="startTime != null and startTime != ''">
                 and oper_time &gt;= #{startTime}
             </if>
-            <if test="endTime != null">
+            <if test="endTime != null and endTime != ''">
                 and oper_time &lt;= #{endTime}
             </if>
         </where>
@@ -53,10 +53,10 @@
             <if test="operType != null and operType != ''">
                 and oper_type = #{operType}
             </if>
-            <if test="startTime != null">
+            <if test="startTime != null and startTime != ''">
                 and oper_time &gt;= #{startTime}
             </if>
-            <if test="endTime != null">
+            <if test="endTime != null and endTime != ''">
                 and oper_time &lt;= #{endTime}
             </if>
         </where>

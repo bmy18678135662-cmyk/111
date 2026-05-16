@@ -33,4 +33,9 @@ public class SysOperLogServiceImpl implements SysOperLogService {
     public int insert(SysOperLog log) {
         return sysOperLogMapper.insert(log);
     }
+
+    @Override
+    public List<SysOperLog> selectByParams(Map<String, Object> params) {
+        return sysOperLogMapper.selectByParams(params);
+    }
 }

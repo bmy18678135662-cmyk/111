@@ -18,4 +18,6 @@ public interface SysOperLogMapper {
     int deleteById(Long logId);
     
     int deleteByIds(List<Long> logIds);
+    
+    List<SysOperLog> selectByParams(Map<String, Object> params);
 }

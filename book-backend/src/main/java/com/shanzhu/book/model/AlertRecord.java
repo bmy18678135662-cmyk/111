@@ -7,6 +7,7 @@ import java.util.Date;
 @Data
 public class AlertRecord implements Serializable {
     private Long alertId;
+    private String alertNo;
     private Long orderId;
     private String alertType;
     private String alertLevel;

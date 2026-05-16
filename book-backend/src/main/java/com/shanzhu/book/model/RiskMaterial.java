@@ -11,7 +11,9 @@ public class RiskMaterial implements Serializable {
     private String fileType;
     private String filePath;
     private String fileName;
+    private Long fileSize;
     private String parseStatus;
     private String parseResult;
     private Date createTime;
+    private Date updateTime;
 }

@@ -12,5 +12,8 @@ public interface CreditOrderService {
     int save(CreditOrder order);
     int update(CreditOrder order);
     int delete(Long orderId);
+    int logicDelete(Long orderId);
     int approveWriteoff(Long orderId, Long approverId);
+    int disburseOrder(Long orderId, Long operatorId);
+    int settleOrder(Long orderId);
 }

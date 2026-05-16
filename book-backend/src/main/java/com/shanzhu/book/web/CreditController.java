@@ -5,6 +5,7 @@ import com.shanzhu.book.model.CreditOrder;
 import com.shanzhu.book.model.RiskMaterial;
 import com.shanzhu.book.model.RiskRecord;
 import com.shanzhu.book.service.BorrowerInfoService;
+import com.shanzhu.book.service.ChatGLMService;
 import com.shanzhu.book.service.CreditOrderService;
 import com.shanzhu.book.service.RiskMaterialService;
 import com.shanzhu.book.service.RiskRecordService;
@@ -36,6 +37,11 @@ public class CreditController {
 
     @Resource
     private RiskRecordService riskRecordService;
+
+    @Resource
+    private ChatGLMService chatGLMService;
+
+    private static final long MAX_FILE_SIZE = 50 * 1024 * 1024;
 
     @PostMapping("/order/create")
     public Map<String, Object> createOrder(@RequestBody Map<String, Object> params) {
@@ -100,6 +106,10 @@ public class CreditController {
             return R.getResultMap(400, "不支持的文件格式");
         }
 
+        if (file.getSize() > MAX_FILE_SIZE) {
+            return R.getResultMap(400, "文件大小不能超过50MB");
+        }
+
         String filePath = saveFile(file);
         if (filePath == null) {
             return R.getResultMap(500, "文件保存失败");
@@ -110,16 +120,58 @@ public class CreditController {
         material.setFileType(fileType);
         material.setFilePath(filePath);
         material.setFileName(fileName);
+        material.setFileSize(file.getSize());
         material.setParseStatus("待解析");
 
         int result = riskMaterialService.save(material);
         if (result > 0) {
-            triggerFileParse(material.getFileId());
             return R.getResultMap(200, "文件上传成功", new HashMap<String, Object>() {{
                 put("fileId", material.getFileId());
             }});
         } else {
             return R.getResultMap(500, "文件上传失败");
+        }
+    }
+
+    @PostMapping("/material/parse/{fileId}")
+    public Map<String, Object> parseMaterial(@PathVariable Long fileId) {
+        if (fileId == null) {
+            return R.getResultMap(400, "参数错误");
+        }
+
+        RiskMaterial material = riskMaterialService.getById(fileId);
+        if (material == null) {
+            return R.getResultMap(404, "文件不存在");
+        }
+
+        String extractedText = extractTextFromFile(material);
+        
+        material.setParseStatus("已解析");
+        material.setParseResult(extractedText);
+        material.setUpdateTime(new Date());
+        
+        int result = riskMaterialService.update(material);
+        if (result > 0) {
+            triggerRiskAnalysis(material.getOrderId());
+            return R.getResultMap(200, "文件解析成功");
+        } else {
+            return R.getResultMap(500, "文件解析失败");
+        }
+    }
+
+    private String extractTextFromFile(RiskMaterial material) {
+        String filePath = material.getFilePath();
+        String fileType = material.getFileType();
+        
+        switch (fileType) {
+            case "PDF":
+                return chatGLMService.extractTextFromPDF(filePath);
+            case "图片":
+                return chatGLMService.extractTextFromImage(filePath);
+            case "音频":
+                return chatGLMService.transcribeAudio(filePath);
+            default:
+                return "未知文件类型";
         }
     }
 
@@ -240,6 +292,12 @@ public class CreditController {
         if (material == null) {
             return R.getResultMap(404, "文件不存在");
         }
+        
+        File file = new File(material.getFilePath());
+        if (file.exists()) {
+            file.delete();
+        }
+        
         int result = riskMaterialService.delete(fileId);
         if (result > 0) {
             return R.getResultMap(200, "删除成功");
@@ -293,12 +351,68 @@ public class CreditController {
         riskRecordService.save(record);
     }
 
-    private void triggerFileParse(Long fileId) {
-        RiskMaterial material = riskMaterialService.getById(fileId);
-        if (material != null) {
-            material.setParseStatus("已解析");
-            material.setParseResult("文件预处理完成，等待风控分析");
-            riskMaterialService.update(material);
+    private void triggerRiskAnalysis(Long orderId) {
+        List<RiskMaterial> materials = riskMaterialService.getByOrderId(orderId);
+        
+        if (materials == null || materials.isEmpty()) {
+            return;
+        }
+
+        CreditOrder order = creditOrderService.getById(orderId);
+        if (order == null) {
+            return;
+        }
+
+        String sceneType = order.getStage();
+        
+        StringBuilder allText = new StringBuilder();
+        String mainFileType = "其他";
+        
+        for (RiskMaterial material : materials) {
+            if ("已解析".equals(material.getParseStatus()) && material.getParseResult() != null) {
+                allText.append(material.getParseResult()).append("\n\n");
+                mainFileType = material.getFileType();
+            }
+        }
+
+        if (allText.length() == 0) {
+            return;
+        }
+
+        Map<String, Object> riskResult = chatGLMService.analyzeCreditRisk(allText.toString(), sceneType, mainFileType);
+
+        Integer riskScore = (Integer) riskResult.get("riskScore");
+        String riskLevel = (String) riskResult.get("riskLevel");
+        String riskDetail = riskResult.get("riskDetails") != null ? 
+            com.shanzhu.book.utils.JsonUtil.toJsonString(riskResult.get("riskDetails")) : "{}";
+
+        RiskRecord record = new RiskRecord();
+        record.setOrderId(orderId);
+        record.setSceneType(sceneType);
+        record.setRiskScore(riskScore);
+        record.setRiskLevel(convertRiskLevel(riskLevel));
+        record.setRiskDetail(riskDetail);
+        record.setReviewStatus("待审");
+
+        riskRecordService.save(record);
+
+        order.setOrderStatus("风控完成");
+        order.setRiskScore(riskScore);
+        order.setRiskLevel(record.getRiskLevel());
+        creditOrderService.update(order);
+    }
+
+    private String convertRiskLevel(String level) {
+        if (level == null) return "未知";
+        switch (level) {
+            case "低风险":
+                return "low";
+            case "中风险":
+                return "medium";
+            case "高风险":
+                return "high";
+            default:
+                return level;
         }
     }
 }

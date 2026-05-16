@@ -229,4 +229,24 @@ public class UserController {
         }
     }
 
+    @GetMapping(value = "/roleIds/{userId}")
+    public Map<String, Object> getRoleIdsByUserId(@PathVariable Long userId) {
+        try {
+            List<Long> roleIds = userService.getRoleIdsByUserId(userId);
+            return R.getResultMap(200, "获取成功", roleIds);
+        } catch (Exception e) {
+            return R.getResultMap(500, "获取失败：" + e.getMessage());
+        }
+    }
+
+    @PostMapping(value = "/assignRoles")
+    public Map<String, Object> assignRoles(@RequestParam Long userId, @RequestBody List<Long> roleIds) {
+        try {
+            int result = userService.assignRoles(userId, roleIds);
+            return R.getResultMap(200, "分配成功", result);
+        } catch (Exception e) {
+            return R.getResultMap(500, "分配失败：" + e.getMessage());
+        }
+    }
+
 }

@@ -50,10 +50,10 @@
       <if test="alertStatus != null and alertStatus != ''">
         and alert_status = #{alertStatus}
       </if>
-      <if test="startTime != null">
+      <if test="startTime != null and startTime != ''">
         and trigger_time >= #{startTime}
       </if>
-      <if test="endTime != null">
+      <if test="endTime != null and endTime != ''">
         and trigger_time &lt;= #{endTime}
       </if>
     </where>
@@ -76,10 +76,10 @@
       <if test="alertStatus != null and alertStatus != ''">
         and alert_status = #{alertStatus}
       </if>
-      <if test="startTime != null">
+      <if test="startTime != null and startTime != ''">
         and trigger_time >= #{startTime}
       </if>
-      <if test="endTime != null">
+      <if test="endTime != null and endTime != ''">
         and trigger_time &lt;= #{endTime}
       </if>
     </where>

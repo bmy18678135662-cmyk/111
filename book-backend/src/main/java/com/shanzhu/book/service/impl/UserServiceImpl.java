@@ -1,6 +1,7 @@
 package com.shanzhu.book.service.impl;
 
 import com.shanzhu.book.mapper.UserMapper;
+import com.shanzhu.book.mapper.SysUserRoleMapper;
 import com.shanzhu.book.model.User;
 import com.shanzhu.book.service.UserService;
 import com.shanzhu.book.utils.SHA256Util;
@@ -9,6 +10,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +21,9 @@ public class UserServiceImpl implements UserService {
 
     @Resource
     private UserMapper userMapper;
+
+    @Resource
+    private SysUserRoleMapper sysUserRoleMapper;
 
     @Resource
     private RedisTemplate<Object, Object> redisTemplate;
@@ -116,6 +121,21 @@ public class UserServiceImpl implements UserService {
     @Override
     public Integer updateUser(User user) {
         return userMapper.updateByPrimaryKeySelective(user);
+    }
+
+    @Override
+    public List<Long> getRoleIdsByUserId(Long userId) {
+        return sysUserRoleMapper.selectRoleIdsByUserId(userId);
+    }
+
+    @Override
+    @Transactional
+    public int assignRoles(Long userId, List<Long> roleIds) {
+        sysUserRoleMapper.deleteByUserId(userId);
+        if (roleIds != null && !roleIds.isEmpty()) {
+            return sysUserRoleMapper.batchInsert(userId, roleIds);
+        }
+        return 1;
     }
 
 }

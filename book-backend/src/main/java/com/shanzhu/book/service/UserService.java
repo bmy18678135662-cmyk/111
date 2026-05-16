@@ -34,4 +34,8 @@ public interface UserService {
     Integer deleteUsers(List<User> users);
 
     Integer updateUser(User user);
+    
+    List<Long> getRoleIdsByUserId(Long userId);
+    
+    int assignRoles(Long userId, List<Long> roleIds);
 }

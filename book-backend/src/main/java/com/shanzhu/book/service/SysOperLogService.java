@@ -12,4 +12,6 @@ public interface SysOperLogService {
     SysOperLog selectById(Long logId);
     
     int insert(SysOperLog log);
+    
+    List<SysOperLog> selectByParams(Map<String, Object> params);
 }
