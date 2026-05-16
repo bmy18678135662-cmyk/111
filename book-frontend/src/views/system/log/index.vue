@@ -36,6 +36,7 @@
           <el-form-item>
             <el-button size="small" type="primary" @click="search">查询</el-button>
             <el-button size="small" @click="reset">重置</el-button>
+            <el-button size="small" type="success" @click="exportLog">导出</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -129,8 +130,31 @@ export default {
       this.loadData()
     },
     handleCurrentChange(val) {
-      this.pagination.page = val
-      this.loadData()
+      this.pagination.page = val;
+      this.loadData();
+    },
+    exportLog() {
+      let params = {};
+      if (this.searchForm.operModule) {
+        params.operModule = this.searchForm.operModule;
+      }
+      if (this.searchForm.operType) {
+        params.operType = this.searchForm.operType;
+      }
+      if (this.searchForm.dateRange && this.searchForm.dateRange.length === 2) {
+        params.startTime = this.searchForm.dateRange[0];
+        params.endTime = this.searchForm.dateRange[1];
+      }
+      
+      let url = '/system/log/export?';
+      let paramsArray = [];
+      for (let key in params) {
+        paramsArray.push(key + '=' + encodeURIComponent(params[key]));
+      }
+      if (paramsArray.length > 0) {
+        url += paramsArray.join('&');
+      }
+      window.location.href = url;
     }
   }
 }

@@ -178,15 +178,23 @@ export default {
       this.editModalVisible = true
     },
     updateConfig() {
-      this.$axios.put('/system/config/update', this.editForm).then(res => {
-        if (res.code === 200) {
-          this.$message.success(res.msg)
-          this.editModalVisible = false
-          this.loadData()
-        } else {
-          this.$message.error(res.msg)
-        }
-      })
+      this.$confirm('确定要修改该参数配置吗？修改后将立即生效。', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.$axios.put('/system/config/update', this.editForm).then(res => {
+          if (res.code === 200) {
+            this.$message.success(res.msg);
+            this.editModalVisible = false;
+            this.loadData();
+          } else {
+            this.$message.error(res.msg);
+          }
+        });
+      }).catch(() => {
+        this.$message.info('已取消修改');
+      });
     },
     deleteConfig(configId) {
       this.$confirm('确定删除该参数吗？', '提示', {

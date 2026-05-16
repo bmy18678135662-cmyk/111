@@ -234,23 +234,34 @@ export const asyncRoutes = [
     },
     children: [
       {
+        path: 'order/create',
+        name: 'CreditOrderCreate',
+        component: () => import('@/views/credit/order/create'),
+        meta: {
+          title: '贷前新增',
+          icon: 'el-icon-plus',
+          roles: ['credit', 'admin'],
+          noCache: true
+        }
+      },
+      {
         path: 'order/list',
         name: 'CreditOrderList',
         component: () => import('@/views/credit/order/list'),
         meta: {
-          title: '订单列表',
+          title: '贷中管理',
           icon: 'el-icon-menu',
           roles: ['credit', 'admin'],
           noCache: true
         }
       },
       {
-        path: 'order/create',
-        name: 'CreditOrderCreate',
-        component: () => import('@/views/credit/order/create'),
+        path: 'order/post',
+        name: 'CreditOrderPost',
+        component: () => import('@/views/credit/order/post'),
         meta: {
-          title: '新增订单',
-          icon: 'el-icon-plus',
+          title: '贷后管理',
+          icon: 'el-icon-document-checked',
           roles: ['credit', 'admin'],
           noCache: true
         }
@@ -275,6 +286,54 @@ export const asyncRoutes = [
           title: '材料上传',
           icon: 'el-icon-upload',
           roles: ['credit', 'admin'],
+          noCache: true
+        }
+      }
+    ]
+  },
+
+  {
+    path: '/report',
+    name: 'Report',
+    component: Layout,
+    redirect: '/report/business',
+    alwaysShow: true,
+    meta: {
+      title: '数据报表',
+      icon: 'el-icon-pie-chart',
+      roles: ['admin', 'risk', 'credit']
+    },
+    children: [
+      {
+        path: 'business',
+        name: 'BusinessReport',
+        component: () => import('@/views/report/business'),
+        meta: {
+          title: '业务报表',
+          icon: 'el-icon-bar-chart',
+          roles: ['admin', 'credit'],
+          noCache: true
+        }
+      },
+      {
+        path: 'risk',
+        name: 'RiskReport',
+        component: () => import('@/views/report/risk'),
+        meta: {
+          title: '风控报表',
+          icon: 'el-icon-safety',
+          roles: ['admin', 'risk'],
+          noCache: true
+        }
+      },
+      {
+        path: 'screen',
+        name: 'DashboardScreen',
+        component: () => import('@/views/report/screen'),
+        meta: {
+          title: '可视化大屏',
+          icon: 'el-icon-monitor',
+          roles: ['admin'],
           noCache: true
         }
       }

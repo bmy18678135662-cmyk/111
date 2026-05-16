@@ -22,7 +22,7 @@
                             <el-input
                                 ref="username"
                                 v-model="loginForm.username"
-                                placeholder="请输入用户名"
+                                placeholder="请输入账号"
                                 name="username"
                                 type="text"
                                 tabindex="1"
@@ -80,10 +80,10 @@
                         </a>
                         <a
                             href="javascript:;"
-                            class="custom-register-button"
-                            @click="handleRegister"
+                            class="custom-reset-button"
+                            @click="handleReset"
                         >
-                            注册账号
+                            重置
                         </a>
                     </div>
                 </el-form>
@@ -98,7 +98,7 @@ export default {
     data() {
         const validateUsername = (rule, value, callback) => {
             if (!value) {
-                callback(new Error('请输入用户名'));
+                callback(new Error('请输入账号'));
             } else {
                 callback();
             }
@@ -186,9 +186,13 @@ export default {
                 }
             });
         },
-        handleRegister() {
-            console.log("注册按钮");
-            this.$router.push({ path: "/register" }); // 进注册页面
+        handleReset() {
+            this.$refs.loginForm.resetFields();
+            this.loginForm = {
+                username: "",
+                password: "",
+                role: 1,
+            };
         },
     }
 };
@@ -333,7 +337,7 @@ export default {
                 }
             }
 
-            .custom-register-button {
+            .custom-reset-button {
                 flex: 1;
                 height: 48px;
                 font-size: 16px;

@@ -1,19 +1,23 @@
 <template>
   <div class="app-container">
     <div class="search-container">
-      <el-input v-model="searchForm.orderNo" placeholder="订单编号" class="search-item" @keyup.enter="handleSearch" />
-      <el-input v-model="searchForm.borrowerName" placeholder="借款人姓名" class="search-item" @keyup.enter="handleSearch" />
-      <el-select v-model="searchForm.orderStatus" placeholder="订单状态" class="search-item">
-        <el-option label="全部" value="" />
-        <el-option label="待风控" value="待风控" />
-        <el-option label="风控中" value="风控中" />
-        <el-option label="已放款" value="已放款" />
-        <el-option label="已驳回" value="已驳回" />
-        <el-option label="核销待审" value="核销待审" />
-        <el-option label="已核销" value="已核销" />
+      <el-input v-model="searchForm.orderNo" placeholder="订单编号" class="search-item" @keyup.enter="handleSearch"></el-input>
+      <el-input v-model="searchForm.borrowerName" placeholder="借款人姓名" class="search-item" @keyup.enter="handleSearch"></el-input>
+      <el-select v-model="searchForm.orderStatus" placeholder="订单状态" class="search-item" clearable>
+        <el-option label="全部" value=""></el-option>
+        <el-option label="待审批" value="待审批"></el-option>
+        <el-option label="审批中" value="审批中"></el-option>
+        <el-option label="已放款" value="已放款"></el-option>
+        <el-option label="还款中" value="还款中"></el-option>
       </el-select>
-      <el-date-picker v-model="searchForm.startTime" type="date" placeholder="开始时间" class="search-item" />
-      <el-date-picker v-model="searchForm.endTime" type="date" placeholder="结束时间" class="search-item" />
+      <el-select v-model="searchForm.riskLevel" placeholder="风险等级" class="search-item" clearable>
+        <el-option label="全部" value=""></el-option>
+        <el-option label="低" value="low"></el-option>
+        <el-option label="中" value="medium"></el-option>
+        <el-option label="高" value="high"></el-option>
+      </el-select>
+      <el-date-picker v-model="searchForm.startTime" type="date" placeholder="开始时间" class="search-item"></el-date-picker>
+      <el-date-picker v-model="searchForm.endTime" type="date" placeholder="结束时间" class="search-item"></el-date-picker>
       <el-button size="small" type="primary" @click="handleSearch">搜索</el-button>
       <el-button size="small" @click="resetSearch">重置</el-button>
     </div>
@@ -22,32 +26,38 @@
       <el-button size="small" type="primary" icon="el-icon-plus" @click="handleCreate">新增订单</el-button>
     </div>
 
-    <el-table :data="tableData" border v-loading="loading" @row-click="handleRowClick">
-      <el-table-column prop="orderNo" label="订单编号" />
-      <el-table-column prop="borrowerId" label="借款人ID" />
-      <el-table-column prop="loanAmount" label="贷款金额" :formatter="formatMoney" />
-      <el-table-column prop="loanTerm" label="贷款期限(月)" />
-      <el-table-column prop="interestRate" label="利率" />
-      <el-table-column prop="orderStatus" label="订单状态">
+    <el-table :data="tableData" border v-loading="loading">
+      <el-table-column prop="orderNo" label="订单编号" width="180"></el-table-column>
+      <el-table-column label="借款人信息" width="180">
+        <template slot-scope="scope">
+          <div>{{ scope.row.borrowerName || '-' }}</div>
+          <div style="color: #999; font-size: 12px;">{{ scope.row.borrowerIdCard || '-' }}</div>
+        </template>
+      </el-table-column>
+      <el-table-column prop="loanAmount" label="贷款金额" width="140">
+        <template slot-scope="scope">{{ formatMoney(scope.row.loanAmount) }}</template>
+      </el-table-column>
+      <el-table-column prop="loanTerm" label="期限(月)" width="100"></el-table-column>
+      <el-table-column prop="interestRate" label="利率(%)" width="100"></el-table-column>
+      <el-table-column prop="orderStatus" label="订单状态" width="120">
         <template slot-scope="scope">
           <el-tag :type="getStatusType(scope.row.orderStatus)">{{ scope.row.orderStatus }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="riskLevel" label="风险等级">
+      <el-table-column prop="riskLevel" label="风险等级" width="100">
         <template slot-scope="scope">
           <el-tag :type="getRiskLevelType(scope.row.riskLevel)" :closable="false">
             {{ formatRiskLevel(scope.row.riskLevel) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="stage" label="阶段" />
-      <el-table-column prop="applyTime" label="申请时间" :formatter="formatDate" />
-      <el-table-column prop="createTime" label="创建时间" :formatter="formatDate" />
-      <el-table-column label="操作">
+      <el-table-column prop="disburseTime" label="放款时间" width="180" :formatter="formatDate"></el-table-column>
+      <el-table-column label="操作" width="220" fixed="right">
         <template slot-scope="scope">
-          <el-button size="small" @click="handleView(scope.row)">查看</el-button>
-          <el-button size="small" @click="handleUpdate(scope.row)">修改</el-button>
-          <el-button size="small" type="danger" @click="handleWriteoff(scope.row)" v-if="scope.row.orderStatus === '已放款'">核销申请</el-button>
+          <el-button size="mini" type="text" @click="handleView(scope.row)">查看详情</el-button>
+          <el-button size="mini" type="text" @click="handleUpdate(scope.row)" v-if="['待审批', '审批中'].includes(scope.row.orderStatus)">修改</el-button>
+          <el-button size="mini" type="text" @click="handleDisburse(scope.row)" v-if="['待审批', '审批中'].includes(scope.row.orderStatus)">放款</el-button>
+          <el-button size="mini" type="text" @click="handleWriteoff(scope.row)" v-if="['已放款', '还款中'].includes(scope.row.orderStatus)">核销申请</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -59,29 +69,12 @@
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
       layout="total, sizes, prev, pager, next, jumper"
-    />
+    ></el-pagination>
 
-    <el-dialog title="订单详情" :visible.sync="dialogVisible" width="800px">
-      <el-form :model="orderDetail" label-width="100px">
-        <el-form-item label="订单编号">{{ orderDetail.orderNo }}</el-form-item>
-        <el-form-item label="借款人ID">{{ orderDetail.borrowerId }}</el-form-item>
-        <el-form-item label="贷款金额">{{ orderDetail.loanAmount }}</el-form-item>
-        <el-form-item label="贷款期限">{{ orderDetail.loanTerm }} 月</el-form-item>
-        <el-form-item label="利率">{{ orderDetail.interestRate }}</el-form-item>
-        <el-form-item label="订单状态">{{ orderDetail.orderStatus }}</el-form-item>
-        <el-form-item label="风险等级">{{ orderDetail.riskLevel }}</el-form-item>
-        <el-form-item label="阶段">{{ orderDetail.stage }}</el-form-item>
-        <el-form-item label="申请时间">{{ formatDate(orderDetail.applyTime) }}</el-form-item>
-      </el-form>
-      <div slot="footer">
-        <el-button size="small" @click="dialogVisible = false">关闭</el-button>
-      </div>
-    </el-dialog>
-
-    <el-dialog title="核销申请" :visible.sync="writeoffVisible">
+    <el-dialog title="核销申请" :visible.sync="writeoffVisible" width="500px">
       <el-form :model="writeoffForm" label-width="100px">
         <el-form-item label="核销原因" required>
-          <el-input type="textarea" v-model="writeoffForm.reason" rows="3" />
+          <el-input type="textarea" v-model="writeoffForm.reason" rows="4" placeholder="请填写核销原因"></el-input>
         </el-form-item>
       </el-form>
       <div slot="footer">
@@ -93,7 +86,8 @@
 </template>
 
 <script>
-import { listOrder, deleteOrder } from '@/api/credit'
+import { listOrder, applyWriteoff, disburseOrder } from '@/api/credit'
+import { mapGetters } from 'vuex'
 
 export default {
   name: 'CreditOrderList',
@@ -103,6 +97,7 @@ export default {
         orderNo: '',
         borrowerName: '',
         orderStatus: '',
+        riskLevel: '',
         startTime: '',
         endTime: ''
       },
@@ -113,14 +108,16 @@ export default {
         pageSize: 10,
         total: 0
       },
-      dialogVisible: false,
-      orderDetail: {},
       writeoffVisible: false,
       writeoffForm: {
         orderId: '',
-        reason: ''
+        reason: '',
+        userId: ''
       }
     }
+  },
+  computed: {
+    ...mapGetters(['userId'])
   },
   mounted() {
     this.fetchData()
@@ -131,6 +128,7 @@ export default {
       const params = {
         page: this.pageInfo.pageNum,
         limit: this.pageInfo.pageSize,
+        stage: '贷前,贷中',
         ...this.searchForm
       }
       listOrder(params).then(res => {
@@ -150,6 +148,7 @@ export default {
         orderNo: '',
         borrowerName: '',
         orderStatus: '',
+        riskLevel: '',
         startTime: '',
         endTime: ''
       }
@@ -173,9 +172,19 @@ export default {
     handleUpdate(row) {
       this.$router.push(`/credit/order/create?id=${row.orderId}`)
     },
-    handleRowClick(row) {
-      this.orderDetail = row
-      this.dialogVisible = true
+    handleDisburse(row) {
+      this.$confirm('确定要对该订单进行放款操作吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        disburseOrder({ orderId: row.orderId, userId: this.userId }).then(res => {
+          this.$message.success('放款成功')
+          this.fetchData()
+        }).catch(() => {
+          this.$message.error('放款失败')
+        })
+      })
     },
     handleWriteoff(row) {
       this.writeoffForm.orderId = row.orderId
@@ -187,18 +196,23 @@ export default {
         this.$message.warning('请填写核销原因')
         return
       }
-      this.$confirm('确定提交核销申请吗？', '提示', {
+      this.writeoffForm.userId = this.userId
+      this.$confirm('确定提交核销申请吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        this.writeoffVisible = false
-        this.$message.success('核销申请提交成功')
-        this.fetchData()
+        applyWriteoff(this.writeoffForm).then(res => {
+          this.$message.success('核销申请提交成功')
+          this.writeoffVisible = false
+          this.fetchData()
+        }).catch(() => {
+          this.$message.error('提交失败')
+        })
       })
     },
-    formatMoney(row) {
-      return row && row.loanAmount ? `¥${Number(row.loanAmount).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '-'
+    formatMoney(val) {
+      return val ? '¥' + Number(val).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'
     },
     formatDate(date) {
       if (!date) return '-'
@@ -224,21 +238,20 @@ export default {
       return map[level] || level
     },
     getRiskLevelType(level) {
-      const map = {
+      const types = {
         'low': 'success',
         'medium': 'warning',
         'high': 'danger'
       }
-      return map[level] || 'info'
+      return types[level] || 'info'
     },
     getStatusType(status) {
       const types = {
-        '待风控': 'warning',
-        '风控中': 'info',
+        '待审批': 'warning',
+        '审批中': 'info',
         '已放款': 'success',
-        '已驳回': 'danger',
-        '核销待审': 'warning',
-        '已核销': 'info'
+        '还款中': 'primary',
+        '已驳回': 'danger'
       }
       return types[status] || 'default'
     }
@@ -260,10 +273,6 @@ export default {
 }
 
 .btn-container {
-  margin-bottom: 20px;
-}
-
-.el-table {
   margin-bottom: 20px;
 }
 </style>

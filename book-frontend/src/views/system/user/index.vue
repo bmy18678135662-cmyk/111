@@ -329,26 +329,26 @@ export default {
       })
     },
     openAssignModal(row) {
-      this.assignUserId = row.userId
-      this.assignForm.roleIds = []
-      this.$axios.get('/system/role/user/' + row.userId).then(res => {
+      this.assignUserId = row.userId;
+      this.assignForm.roleIds = [];
+      this.$axios.get('/user/roleIds/' + row.userId).then(res => {
         if (res.code === 200) {
-          this.assignForm.roleIds = res.data.map(item => item.roleId)
+          this.assignForm.roleIds = res.data;
         }
-        this.assignModalVisible = true
-      })
+        this.assignModalVisible = true;
+      });
     },
     assignRoles() {
-      this.$axios.post('/system/role/assign', this.assignForm.roleIds, {
+      this.$axios.post('/user/assignRoles', this.assignForm.roleIds, {
         params: { userId: this.assignUserId }
       }).then(res => {
         if (res.code === 200) {
-          this.$message.success(res.msg)
-          this.assignModalVisible = false
+          this.$message.success(res.msg);
+          this.assignModalVisible = false;
         } else {
-          this.$message.error(res.msg)
+          this.$message.error(res.msg);
         }
-      })
+      });
     }
   }
 }
